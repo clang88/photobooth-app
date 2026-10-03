@@ -242,7 +242,7 @@ def to_collage_config(frames: list[dict], canvas_width: int = 1024, canvas_heigh
 def main():
     parser = argparse.ArgumentParser(description="Detect transparent frame regions in a PNG image.")
     parser.add_argument("image_path", type=Path, help="Path to the PNG image")
-    parser.add_argument("--gap", "-gap", type=int, default=30, help="Dilation radius in pixels; 0 disables dilation (default: 30)")
+    parser.add_argument("--gap", "-gap", type=int, default=0, help="Dilation radius in pixels; 0 disables dilation (default: 0)")
     parser.add_argument("--min-area", type=int, default=5000, help="Minimum frame bounding-box area in pixels (default: 5000)")
     args = parser.parse_args()
     if args.gap < 0:

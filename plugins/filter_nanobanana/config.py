@@ -102,7 +102,8 @@ class FilterNanobananaConfig(BaseConfig):
         default=[
             StylePrompt(
                 style_name="1996",
-                prompt="Keep framing and faces unchanged. Dress the people in typical 1990s attire (oversized T-Shirts, colorful windbreakers, flannel shirts etc.) and give them 90s hairdos. In the style of a throw-away film camera photo and imprint the date 08.10.1996 like on 90s disposable cameras. Maintain their exact faces and poses.",
+                prompt="""Make this shot look like a typical 1990s photograph, but keep framing and faces unchanged. Dress the people in typical 1990s attire (oversized T-Shirts, colorful windbreakers, flannel shirts etc.) and give them 90s hairdos, but don't change their faces at all!
+Direct flash film look with a burned-in date stamp showing 08.10.1996 like on 90s disposable cameras. Keep their exact faces and poses unchanged.""",
             ),
             StylePrompt(
                 style_name="kaleidoscope",
@@ -139,7 +140,7 @@ class FilterNanobananaConfig(BaseConfig):
             ),
             StylePrompt(
                 style_name="tattoo",
-                prompt="Make the people in the photo look like Yakuza, show their tattoos prominently, but avoid face tatoos. Remember, NO face tattoos. Keep their faces, poses, and expressions unchanged. Do not add or remove people!",
+                prompt="Make the people in the photo look like Yakuza, show their tattoos prominently on the exposed skin, but avoid face tatoos. Remember, NO face tattoos. The tatoos should only be on visible skin, not on clothes. Keep their faces, clothes, poses, and expressions unchanged. Do not add or remove people!",
             ),
             StylePrompt(
                 style_name="mountain",
@@ -167,7 +168,7 @@ class FilterNanobananaConfig(BaseConfig):
             ),
             StylePrompt(
                 style_name="matrix",
-                prompt="Make the people in the image look like they come straight out of the Matrix, wearing leather jackets, sunglasses, but keep their faces and expressions recognizable and the poses unchanged. Slight green color grading over the image reminiscent of the movies.",
+                prompt="Make the people in the image look like they come straight out of the Matrix, wearing leather jackets, dark opaque sunglasses of various cool shapes, but keep their faces and expressions recognizable and the poses unchanged. Slight green color grading over the image reminiscent of the movies.",
             ),
             StylePrompt(
                 style_name="impressionist",

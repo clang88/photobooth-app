@@ -125,7 +125,8 @@ class FilterOpenAiConfig(BaseConfig):
         default=[
             StylePrompt(
                 style_name="1996",
-                prompt="Keep framing and faces unchanged. Dress the people in typical 1990s attire (oversized T-Shirts, colorful windbreakers, flannel shirts etc.). In the style of a throw-away film camera photo and imprint the date 08.10.1996 in the style of 90s disposable cameras. Maintain their exact faces and poses.",
+                prompt="""Make this shot look like a typical 1990s photograph, but keep framing and faces unchanged. Dress the people in typical 1990s attire (oversized T-Shirts, colorful windbreakers, flannel shirts etc.) and give them 90s hairdos, but don't change their faces at all!
+Direct flash film look with a burned-in date stamp showing 08.10.1996 like on 90s disposable cameras. Keep their exact faces and poses unchanged.""",
             ),
             StylePrompt(
                 style_name="kaleidoscope",
