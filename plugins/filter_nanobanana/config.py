@@ -102,8 +102,22 @@ class FilterNanobananaConfig(BaseConfig):
         default=[
             StylePrompt(
                 style_name="1996",
-                prompt="""Make this shot look like a typical 1990s photograph, but keep framing and faces unchanged. Dress the people in typical 1990s attire (oversized T-Shirts, colorful windbreakers, flannel shirts etc.) and give them 90s hairdos, but don't change their faces at all!
-Direct flash film look with a burned-in date stamp showing 08.10.1996 like on 90s disposable cameras. Keep their exact faces and poses unchanged.""",
+                prompt="""Modify the provided image into a authentic 1990s disposable camera photograph while maintaining original composition.
+
+1. SUBJECT PRESERVATION:
+- Keep exact facial features, facial structures, expressions, identity, and body poses identical to the original photo.
+- Do not alter framing, subject placement, or camera angle.
+
+2. CLOTHING & STYLING TRANSFORMATION:
+- Replace current clothing with classic mid-1990s fashion: oversized graphic T-shirts, color-blocked windbreakers, muted flannel shirts, baggy jeans, or denim jackets.
+- Subtly adapt hair texture to match 90s styling without altering overall hair length or shape.
+
+3. PHOTOGRAPHIC AESTHETIC & LIGHTING:
+- Apply a harsh direct camera flash look typical of 90s point-and-shoot disposable cameras.
+- Add visible 35mm film grain, slightly soft plastic-lens chromatic aberration, and retro color reproduction with warm skin tones and slightly washed-out shadows.
+
+1. OVERLAY DETAIL:
+- In the bottom-right corner, add a glowing bright orange/yellow retro digital LED date stamp reading "08 10 '96" with very slight glow bleed onto the image.""",
             ),
             StylePrompt(
                 style_name="kaleidoscope",
