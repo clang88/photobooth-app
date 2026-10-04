@@ -121,7 +121,7 @@ class FilterNanobananaConfig(BaseConfig):
             ),
             StylePrompt(
                 style_name="kaleidoscope",
-                prompt="Symmetrical kaleidoscope portrait effect, repeating geometric mirror patterns while keeping the subject's face fully recognizable and centered.",
+                prompt="Symmetrical kaleidoscope portrait effect, repeating geometric mirror patterns while keeping the subject's faces fully recognizable and centered.",
             ),
             StylePrompt(style_name="ghibli", prompt="Redraw this in the style of Studio Ghibli. Make older people look a bit younger than they are."),
             StylePrompt(
