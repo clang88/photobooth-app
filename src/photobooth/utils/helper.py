@@ -22,23 +22,16 @@ def filename_str_time() -> str:
 
 
 def filenames_sanitize(path: Path | str, basepath: Path = Path.cwd()) -> Path:
-    """turn strings in paths and sanitize. Used for userinput to check the path is below CWD.
+    """turn strings in paths and sanitize. Used for userinput to check the path is below CWD."""
 
-    Args:
-        filenames (list[str]): _description_
+    base = os.path.realpath(basepath)
+    fullpath = os.path.realpath(os.path.join(base, path))
 
-    Raises:
-        ValueError: _description_
-
-    Returns:
-        list[Path]: _description_
-    """
-    path_str = str(path)
-    basepath_str = str(basepath)
-    fullpath = os.path.normpath(os.path.join(basepath_str, path_str))
-
-    if not fullpath.startswith(basepath_str):
-        raise ValueError(f"illegal file requested: {fullpath}")
+    base_normalized = os.path.normcase(base)
+    fullpath_normalized = os.path.normcase(fullpath)
+    base_prefix = base_normalized if base_normalized.endswith(os.sep) else base_normalized + os.sep
+    if fullpath_normalized != base_normalized and not fullpath_normalized.startswith(base_prefix):
+        raise ValueError(f"illegal file requested: {fullpath} using basepath {base}")
 
     return Path(fullpath)
 

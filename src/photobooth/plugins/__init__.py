@@ -15,6 +15,7 @@ import pluggy
 from PIL import Image
 from statemachine import Event, State
 
+from ..database.models import Mediaitem
 from ..database.types import MediaitemTypes
 from ..models.genericstats import GenericStats
 
@@ -44,23 +45,33 @@ class PluginManagementSpec:
 
 class PluginStatemachineSpec:
     @hookspec
-    def sm_before_transition(self, source: State, target: State, event: Event, mediaitem_type: MediaitemTypes) -> None:
+    def sm_before_transition(
+        self, source: State, target: State, event: Event, mediaitem_type: MediaitemTypes, mediaitem: Mediaitem | None = None
+    ) -> None:
         """job processor before a transition takes place. for details see python statemachine library"""
 
     @hookspec
-    def sm_on_exit_state(self, source: State, target: State, event: Event, mediaitem_type: MediaitemTypes) -> None:
+    def sm_on_exit_state(
+        self, source: State, target: State, event: Event, mediaitem_type: MediaitemTypes, mediaitem: Mediaitem | None = None
+    ) -> None:
         """job processor when exit a state. for details see python statemachine library"""
 
     @hookspec
-    def sm_on_transition(self, source: State, target: State, event: Event, mediaitem_type: MediaitemTypes) -> None:
+    def sm_on_transition(
+        self, source: State, target: State, event: Event, mediaitem_type: MediaitemTypes, mediaitem: Mediaitem | None = None
+    ) -> None:
         """job processor on the transition. for details see python statemachine library"""
 
     @hookspec
-    def sm_on_enter_state(self, source: State, target: State, event: Event, mediaitem_type: MediaitemTypes) -> None:
+    def sm_on_enter_state(
+        self, source: State, target: State, event: Event, mediaitem_type: MediaitemTypes, mediaitem: Mediaitem | None = None
+    ) -> None:
         """job processor when the new state is entered. for details see python statemachine library"""
 
     @hookspec
-    def sm_after_transition(self, source: State, target: State, event: Event, mediaitem_type: MediaitemTypes) -> None:
+    def sm_after_transition(
+        self, source: State, target: State, event: Event, mediaitem_type: MediaitemTypes, mediaitem: Mediaitem | None = None
+    ) -> None:
         """job processor after a transition took place. for details see python statemachine library"""
 
 
@@ -139,7 +150,7 @@ class PluginMediacollectionSpec:
         """deleted a file from collection"""
 
     @hookspec
-    def get_share_links(self, filepath_local: Path, identifier: UUID) -> list[str]:
+    def get_share_links(self, filepath_local: Path, identifier: UUID, revision: int) -> list[str]:
         """share backends shall create a link to the mediaitem ressource so it can be used in qr codes, ..."""
         return []
 
@@ -161,7 +172,7 @@ user_plugins = [importlib.import_module(f"{name}.{name}") for _, name, ispkg in 
 
 # register all plugins
 for discovered_plugin in included_plugins + user_plugins:
-    plugin_class_factory = str(discovered_plugin.__name__).split(".")[-1].title().replace("_", "")
+    plugin_class_factory = discovered_plugin.__name__.split(".")[-1].title().replace("_", "")
 
     try:
         instance = getattr(discovered_plugin, plugin_class_factory)()  # Call the plugins object to instanciate.

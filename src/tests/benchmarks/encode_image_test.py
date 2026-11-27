@@ -35,7 +35,7 @@ def turbojpeg_inplace_encode(frame_from_camera):
     # in-place encoding with default settings.
     # buffer_size = turbojpeg.buffer_size(frame_from_camera)
     # dest_buf = bytearray(buffer_size)
-    result, n_byte = turbojpeg.encode(frame_from_camera, dst=inplace_buffer, flags=TJFLAG_FASTDCT)  # pyright: ignore[reportGeneralTypeIssues]
+    result, n_byte = turbojpeg.encode(frame_from_camera, dst=inplace_buffer, flags=TJFLAG_FASTDCT)
 
     # return value is the dest_buf argument value
     assert id(result) == id(inplace_buffer)
@@ -58,7 +58,7 @@ def pillow_encode_jpg(frame_from_camera):
 
 
 def cv2_encode_jpg(frame_from_camera):
-    encode_param = [int(cv2.IMWRITE_JPEG_QUALITY), 90]
+    encode_param = [cv2.IMWRITE_JPEG_QUALITY, 90]
     result, encimg = cv2.imencode(".jpg", frame_from_camera, encode_param)
 
     return encimg.tobytes()
@@ -128,13 +128,13 @@ def pillow_encode_avif(frame_from_camera):
 
 
 def cv2_encode_webp(frame_from_camera):
-    encode_params = [int(cv2.IMWRITE_WEBP_QUALITY), 85]  # Qualität 0–100
+    encode_params = [cv2.IMWRITE_WEBP_QUALITY, 85]  # Qualität 0–100
     success, encimg = cv2.imencode(".webp", frame_from_camera, encode_params)
     return encimg.tobytes()
 
 
 def cv2_encode_webp_lossless(frame_from_camera):
-    encode_params = [int(cv2.IMWRITE_WEBP_QUALITY), 100]  # Qualität 0–100, 100 enables lossless
+    encode_params = [cv2.IMWRITE_WEBP_QUALITY, 100]  # Qualität 0–100, 100 enables lossless
     success, encimg = cv2.imencode(".webp", frame_from_camera, encode_params)
     return encimg.tobytes()
 

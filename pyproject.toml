@@ -1,6 +1,6 @@
 [project]
 name = "photobooth-app"
-version = "v9.0.0"
+version = "v9.2.2"
 requires-python = ">=3.11"
 description = "Photobooth app written in Python supporting DSLR, picamera2 and webcameras"
 authors = [{ name = "Michael G", email = "me@mgineer85.de" }]
@@ -14,6 +14,7 @@ classifiers = [
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Topic :: Multimedia :: Graphics",
   "Topic :: Software Development :: Libraries :: Python Modules",
   "Topic :: Multimedia :: Graphics :: Capture :: Digital Camera",
@@ -35,13 +36,13 @@ dependencies = [
   "fastapi>=0.140.0",
   "python-multipart>=0.0.22", # fastapi forms processing
   "pyjwt[crypto]>=2.12.0",    # fastapi auth
-  "opencv-python-headless~=5.0.0",
+  "opencv-python-headless>=5.0,<5.2",
   "numpy>=2.0.0",
   "pillow>=12.1.1",
   "psutil>=7.2.0",
   "pydantic>=2.13.0",
   "pydantic-extra-types>=2.3.0",
-  "pydantic-settings>=2.11,<2.16",
+  "pydantic-settings>=2.11,<2.17",
   "sse-starlette>=2.2.0,<4.0.0", #TODO: replace by fastapi.see internal in future
   "uvicorn[standard]>=0.50.0",                                                        # adds websockets and uvloop
   "python-dotenv>=1.0.0",
@@ -56,16 +57,15 @@ dependencies = [
   "SQLAlchemy>=2.0.37",
   "simplejpeg>=1.8.2",
   "pluggy>=1.5.0",
-  "av>=18.0.0,<18.2.0",
+  "av>=18.0.0,<19.1.0",
   "alembic>=1.15.2",
-  "onnxruntime==1.29.0",
+  "onnxruntime>=1.29.0,<1.33.0",
   "rclone-bin-api>=1.0.7",
   "wigglecam>=0.4.2",                                                                      # to use the imagemessagedataclass, no dependencies in base module
   "pynng~=0.9.0",                                                                          # needs python3-dev package
   "requests",
   "pywin32; platform_system == 'Windows'",
-  # "pyqt5>=5.15.11",
-  # "tzlocal>=5.4.4",
+  "olympuswifi>=1.0.2",
 ]
 
 [project.scripts]
@@ -76,6 +76,7 @@ commander = 'photobooth.plugins.commander.commander'
 gpio_lights = 'photobooth.plugins.gpio_lights.gpio_lights'
 wled = 'photobooth.plugins.wled.wled'
 filter_pilgram2 = 'photobooth.plugins.filter_pilgram2.filter_pilgram2'
+filter_ai_restyler = 'photobooth.plugins.filter_ai_restyler.filter_ai_restyler'
 synchronizer = 'photobooth.plugins.synchronizer.synchronizer'
 
 
@@ -87,10 +88,11 @@ Documentation = "https://photobooth-app.org"
 
 [tool.pytest.ini_options]
 log_cli = true
-log_cli_level = "DEBUG"
+log_cli_level = "INFO"
 log_cli_format = "%(asctime)s [%(levelname)8s] %(message)s (%(filename)s:%(lineno)s)"
 log_cli_date_format = "%Y-%m-%d %H:%M:%S"
 pythonpath = ["src", "plugins"]
+asyncio_default_fixture_loop_scope="fixture-scope"
 
 [tool.coverage.run]
 # disable couldnt-parse: https://github.com/nedbat/coveragepy/issues/1392
@@ -102,11 +104,8 @@ concurrency = ["thread", "multiprocessing"]
 #[tool.zuban] 
 #mode = "default"
 
-[tool.basedpyright]
-venvPath = "."
-venv = ".venv"
-ignore = ["./experimental/"]
-typeCheckingMode = "standard"
+[tool.pyrefly]
+project-excludes = ["experimental/**"]
 
 
 [tool.ruff]
@@ -147,13 +146,14 @@ dev = [
   "httpx2",
   "pydot",
   # "pre-commit",
-  "basedpyright>=1.39.9",
-  # "pyright",
+  "pyrefly",
   # "zuban>=0.9.0",
   "poethepoet",
   "wigglecam[node]",
   "pyturbojpeg~=1.8.0",
-  "ipython>=9.17.1" # For quicker prompt testing
+  "ipython>=9.17.1",
+  "types-psutil",
+  "types-pyserial"
 ]
 
 
@@ -161,12 +161,12 @@ dev = [
 default-groups = [
   "dev",
 ] # by default only dev is automatically installed, so here add benchmarks
-
+# exclude-newer = "5 days"
 
 # uv does not yet support [tool.pdm.scripts], so we skip this for now... https://github.com/astral-sh/uv/issues/5903
 [tool.poe.tasks]
 lint = [
-  { cmd = "uv run basedpyright" },
+  { cmd = "uv run pyrefly check" },
   { cmd = "uv run ruff check" },
   { cmd = "uv run ruff format --check" },
 ]
@@ -181,7 +181,7 @@ list_outdated = [{ cmd = "uv pip list --outdated" }]
 
 
 [build-system]
-requires = ["uv_build>=0.11.0,<0.13.0"]
+requires = ["uv_build>=0.11.0,<0.14.0"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
