@@ -9,7 +9,10 @@
 /userdata
 /tmp
 /recycle
-/plugins
+#/plugins # Include plugins because we are developing them
+custom_prompt
+test_outputs
+test_generations
 
 
 # python files
