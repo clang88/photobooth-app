@@ -7,6 +7,7 @@ import logging
 import os
 
 import pytest
+from pydantic import ValidationError
 
 from photobooth.appconfig import AppConfig, appconfig
 from photobooth.services.config.groups.actions import CollageProcessing, SingleImageProcessing
@@ -129,3 +130,24 @@ def test_canvas_elements_mixed_and_untyped():
 
     # roundtrip as stored in config file / database
     assert SingleImageProcessing.model_validate(config.model_dump(mode="json")) == config
+
+
+def test_uisettings_processing_message_defaults():
+    uisettings = AppConfig().uisettings
+
+    assert uisettings.processing_message_enabled is True
+    assert uisettings.processing_message_delay_ms == 2000
+
+
+def test_uisettings_processing_message_validation():
+    from photobooth.services.config.groups.uisettings import GroupUiSettings
+
+    with pytest.raises(ValidationError):
+        GroupUiSettings.model_validate({"processing_message_delay_ms": -1})
+
+    config = GroupUiSettings.model_validate({"processing_message_enabled": False, "processing_message_delay_ms": 500})
+    assert config.processing_message_enabled is False
+    assert config.processing_message_delay_ms == 500
+
+    # roundtrip as stored in config file / database
+    assert GroupUiSettings.model_validate(config.model_dump(mode="json")) == config

@@ -101,6 +101,16 @@ class GroupUiSettings(BaseModel):
         description="Message to display at the end of the capture countdown.",
     )
 
+    processing_message_enabled: bool = Field(
+        default=True,
+        description="Show a text message (e.g. 'Getting your photo ready...') on top of the processing spinner while the backend processes a capture or applies a filter.",
+    )
+    processing_message_delay_ms: int = Field(
+        default=2000,
+        ge=0,
+        description="Delay in milliseconds before the processing message is shown, so short-running processing does not flash it.",
+    )
+
     AUTOCLOSE_NEW_ITEM_ARRIVED: int = Field(
         default=30,
         description="Timeout in seconds a new item popup closes automatically.",
