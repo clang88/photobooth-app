@@ -143,7 +143,7 @@ def test_uisettings_processing_message_validation():
     from photobooth.services.config.groups.uisettings import GroupUiSettings
 
     with pytest.raises(ValidationError):
-        GroupUiSettings.model_validate({"processing_message_delay_ms": -1})
+        GroupUiSettings.model_validate({"processing_message_delay_ms": -1})  # pyrefly: ignore[bad-argument-type]
 
     config = GroupUiSettings.model_validate({"processing_message_enabled": False, "processing_message_delay_ms": 500})
     assert config.processing_message_enabled is False
